@@ -170,6 +170,9 @@
             endpoint: ['localhost', '127.0.0.1'].includes(window.location.hostname)
                  ? 'http://localhost:4318'
                  : rumConfig.endpoint,
+            // This SDK masks all text in session replay by default. This is a demo
+            // with synthetic data, so keep replays readable (as @hyperdx/browser did).
+            maskAllText: false,
         });
 
         document.getElementById('docs-link').addEventListener('click', async function(e) {
