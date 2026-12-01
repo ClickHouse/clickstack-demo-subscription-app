@@ -28,7 +28,7 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: clickstack-secrets
-                  key: HYPERDX_API_KEY
+                  key: INGESTION_API_KEY
             - name: CLICKHOUSE_ENDPOINT
               valueFrom:
                 secretKeyRef:

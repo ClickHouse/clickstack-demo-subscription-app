@@ -160,19 +160,16 @@
         </section>
     </main>
 
-    <script src="//www.unpkg.com/@hyperdx/browser@0.22.0/build/index.js"></script>
+    <script src="//www.unpkg.com/@clickhouse/clickstack-browser@1.2.1/dist/clickstack.iife.js"></script>
     <script>
         // Browser SDK configuration from the server
-        const hyperdxConfig = {{ hyperdx_config | tojson | safe}};
-        window.HyperDX.init({
-            apiKey: hyperdxConfig.api_key,
-            service: hyperdxConfig.service_name,            
-            url: ['localhost', '127.0.0.1'].includes(window.location.hostname)
+        const rumConfig = {{ rum_config | tojson | safe}};
+        ClickStack.init({
+            apiKey: rumConfig.api_key,
+            serviceName: rumConfig.service_name,
+            endpoint: ['localhost', '127.0.0.1'].includes(window.location.hostname)
                  ? 'http://localhost:4318'
-                 : hyperdxConfig.endpoint,
-            consoleCapture: true,
-            advancedNetworkCapture: true,
-            disableReplay: false        
+                 : rumConfig.endpoint,
         });
 
         document.getElementById('docs-link').addEventListener('click', async function(e) {
@@ -238,36 +235,20 @@
                     successMessage.style.display = 'block';
                     form.reset(); // Clear the form
                     
-                    // Track successful submission with the browser SDK (TBD)
-                    // if (window.HyperDX) {
-                    //     window.HyperDX.addUserAction('form_submit_success', {
-                    //         email: formData.email,
-                    //         source: formData.source
-                    //     });
-                    // }
+
                 } else {
                     // Show error message
                     errorMessage.textContent = result.error || 'An unexpected error occurred.';
                     errorMessage.style.display = 'block';
                     
-                    // Track error with the browser SDK (TBD)
-                    // if (window.HyperDX) {
-                    //     window.HyperDX.addUserAction('form_submit_error', {
-                    //         error: result.error
-                    //     });
-                    // }
+
                 }
             } catch (error) {
                 console.error('Form submission error:', error);
                 errorMessage.textContent = 'Network error. Please check your connection and try again.';
                 errorMessage.style.display = 'none';
                 
-                // Track network error with the browser SDK (TBD)
-                // if (window.HyperDX) {
-                //     window.HyperDX.addUserAction('form_submit_network_error', {
-                //         error: error.message
-                //     });
-                // }
+
             } finally {
                 // Reset button state
                 submitBtn.disabled = false;

@@ -33,7 +33,7 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: clickstack-secrets
-                  key: HYPERDX_API_KEY
+                  key: INGESTION_API_KEY
             - name: OTEL_EXPORTER_OTLP_HEADERS
               value: authorization=$(HDX_KEY)
           readinessProbe:

@@ -1,6 +1,6 @@
 # ClickHouse Subscription Demo App
 
-A Flask-based web application that showcases ClickHouse features while collecting user subscriptions. The backend (Python) and the docs loader (Go) are instrumented with the upstream OpenTelemetry SDKs, and the browser with the ClickStack browser SDK (`@hyperdx/browser`).
+A Flask-based web application that showcases ClickHouse features while collecting user subscriptions. The backend (Python) and the docs loader (Go) are instrumented with the upstream OpenTelemetry SDKs, and the browser with the ClickStack browser SDK (`@clickhouse/clickstack-browser`).
 
 ## Overview
 
@@ -31,7 +31,7 @@ After the data is sent from the OpenTelemetry collector to ClickHouse, it is pos
    CLICKHOUSE_ENDPOINT=<HOST-WITH-PORT>
    CLICKHOUSE_USER=default
    CLICKHOUSE_PASSWORD=<PASSWORD>
-   HYPERDX_API_KEY=<INGESTION-PASSWORD>
+   INGESTION_API_KEY=<INGESTION-PASSWORD>
    ```
 
 5. **Edit .env with the connection information to your service**

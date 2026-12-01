@@ -33,18 +33,18 @@ spec:
             - { name: POSTGRES_PASSWORD, value: changeme }
             - { name: POSTGRES_DATABASE, value: postgres }
             # OpenTelemetry (backend) and ClickStack browser SDK (frontend).
-            # HYPERDX_API_KEY must be declared before the var that interpolates it.
-            - name: HYPERDX_API_KEY
+            # INGESTION_API_KEY must be declared before the var that interpolates it.
+            - name: INGESTION_API_KEY
               valueFrom:
                 secretKeyRef:
                   name: clickstack-secrets
-                  key: HYPERDX_API_KEY
+                  key: INGESTION_API_KEY
             - { name: OTEL_SERVICE_NAME, value: subscription-backend }
             - { name: OTEL_EXPORTER_OTLP_ENDPOINT, value: http://clickstack:4318 }
             - name: OTEL_EXPORTER_OTLP_HEADERS
-              value: authorization=$(HYPERDX_API_KEY)
-            - { name: HYPERDX_SERVICE_NAME, value: subscription-frontend }
-            - { name: HYPERDX_ENDPOINT, value: http://clickstack:4318 }
+              value: authorization=$(INGESTION_API_KEY)
+            - { name: RUM_SERVICE_NAME, value: subscription-frontend }
+            - { name: RUM_ENDPOINT, value: http://clickstack:4318 }
             # Docs loader
             - { name: DOCS_LOADER_HOST, value: docs-loader }
             - { name: DOCS_LOADER_PORT, value: "8001" }

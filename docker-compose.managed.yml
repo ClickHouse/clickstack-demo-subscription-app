@@ -55,13 +55,13 @@ services:
 
       # OpenTelemetry: the backend and the browser both send to the agent, which
       # holds the ingestion key. The key below is a placeholder the browser SDK expects.
-      HYPERDX_API_KEY: sent-by-agent
+      INGESTION_API_KEY: sent-by-agent
       OTEL_SERVICE_NAME: subscription-backend
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
-      HYPERDX_SERVICE_NAME: subscription-frontend
+      RUM_SERVICE_NAME: subscription-frontend
       # Used when the page is not opened on localhost: Locust's browsers open
       # http://subscription-app:8000. On localhost the page sends to localhost:4318.
-      HYPERDX_ENDPOINT: http://otel-collector:4318
+      RUM_ENDPOINT: http://otel-collector:4318
 
       # Simulated bad deploy, off by default: slower signups, a share of them
       # failing, and a new warning log line. See check_duplicate_subscriber().

@@ -77,7 +77,7 @@ done
    CLICKHOUSE_ENDPOINT=<HOST-WITH-PORT>
    CLICKHOUSE_USER=default
    CLICKHOUSE_PASSWORD=<PASSWORD>
-   HYPERDX_API_KEY=<INGESTION-PASSWORD>
+   INGESTION_API_KEY=<INGESTION-PASSWORD>
    ```
 
 5. **Edit secret.env with the connection information to your service**

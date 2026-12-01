@@ -29,11 +29,11 @@ try:
     POSTGRES_DATABASE = os.getenv('POSTGRES_DATABASE', 'postgres')
 
     # ClickStack browser SDK configuration; the backend uses the standard OTEL_* variables
-    HYPERDX_API_KEY = os.getenv('HYPERDX_API_KEY', '')
+    INGESTION_API_KEY = os.getenv('INGESTION_API_KEY', '')
     OTEL_SERVICE_NAME = os.getenv('OTEL_SERVICE_NAME', 'subscription-backend')
     OTEL_EXPORTER_OTLP_ENDPOINT = os.getenv('OTEL_EXPORTER_OTLP_ENDPOINT', 'http://localhost:4318')
-    HYPERDX_SERVICE_NAME = os.getenv('HYPERDX_SERVICE_NAME', 'subscription-frontend')
-    HYPERDX_ENDPOINT = os.getenv('HYPERDX_ENDPOINT', 'http://localhost:4318')
+    RUM_SERVICE_NAME = os.getenv('RUM_SERVICE_NAME', 'subscription-frontend')
+    RUM_ENDPOINT = os.getenv('RUM_ENDPOINT', 'http://localhost:4318')
 
     # Other configurable values
     APP_HOST = os.getenv('FLASK_HOST', '0.0.0.0')
@@ -93,12 +93,12 @@ def index():
     """Serve the main HTML page with injected config"""
     logger.debug("Serving main page")
     log_request()
-    hyperdx_config = {
-        'api_key': HYPERDX_API_KEY,
-        'service_name': HYPERDX_SERVICE_NAME,
-        'endpoint': HYPERDX_ENDPOINT
+    rum_config = {
+        'api_key': INGESTION_API_KEY,
+        'service_name': RUM_SERVICE_NAME,
+        'endpoint': RUM_ENDPOINT
     }
-    return render_template('index.html', hyperdx_config=hyperdx_config)
+    return render_template('index.html', rum_config=rum_config)
 
 @app.route('/api/subscribe', methods=['POST'])
 def subscribe():

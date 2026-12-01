@@ -91,7 +91,7 @@ data:
       otlp_grpc/hdx:
         endpoint: 'clickstack:4317'
         headers:
-          authorization: ${env:HYPERDX_API_KEY}
+          authorization: ${env:INGESTION_API_KEY}
         tls:
           insecure: true
         # Batching happens in the exporter's sending queue (the batch
@@ -137,11 +137,11 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: spec.nodeName
-            - name: HYPERDX_API_KEY
+            - name: INGESTION_API_KEY
               valueFrom:
                 secretKeyRef:
                   name: clickstack-secrets
-                  key: HYPERDX_API_KEY
+                  key: INGESTION_API_KEY
           volumeMounts:
             - name: config
               mountPath: /etc/otelcol-contrib
