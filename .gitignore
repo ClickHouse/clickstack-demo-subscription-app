@@ -7,3 +7,5 @@ grafana/**
 postgresql-db/**
 !postgresql-db/init.sql
 subscription-app/logs/**
+__pycache__/
+*.pyc
