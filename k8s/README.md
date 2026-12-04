@@ -42,7 +42,7 @@ them ahead of time also saves the wait on the day:
 
 ```bash
 for s in subscription-app docs-loader load-generator otel-collector; do
-  docker build -t ghcr.io/clickhouse/clickstack-demo-subscription-app:26.11.0-$s ./$s
+  docker build -t ghcr.io/clickhouse/clickstack-demo-subscription-app:26.12.0-$s ./$s
 done
 ```
 
@@ -52,8 +52,8 @@ copy them into the cluster:
 
 ```bash
 for s in subscription-app docs-loader load-generator otel-collector; do
-  kind load docker-image ghcr.io/clickhouse/clickstack-demo-subscription-app:26.11.0-$s
-  # minikube: minikube image load ghcr.io/clickhouse/clickstack-demo-subscription-app:26.11.0-$s
+  kind load docker-image ghcr.io/clickhouse/clickstack-demo-subscription-app:26.12.0-$s
+  # minikube: minikube image load ghcr.io/clickhouse/clickstack-demo-subscription-app:26.12.0-$s
 done
 ```
 
@@ -77,7 +77,7 @@ done
    CLICKHOUSE_ENDPOINT=<HOST-WITH-PORT>
    CLICKHOUSE_USER=default
    CLICKHOUSE_PASSWORD=<PASSWORD>
-   HYPERDX_API_KEY=<INGESTION-PASSWORD>
+   INGESTION_API_KEY=<INGESTION-PASSWORD>
    ```
 
 5. **Edit secret.env with the connection information to your service**

@@ -91,12 +91,12 @@ data:
       otlp_grpc/hdx:
         endpoint: 'clickstack:4317'
         headers:
-          authorization: ${env:HYPERDX_API_KEY}
+          authorization: ${env:INGESTION_API_KEY}
         tls:
           insecure: true
         # Batching happens in the exporter's sending queue (the batch
         # processor is deprecated). Needs collector 0.144.0 or later, which the
-        # 26.11.0 agent image has (pinned to 0.165.0 in its Dockerfile).
+        # 26.12.0 agent image has (pinned to 0.165.0 in its Dockerfile).
         sending_queue:
           enabled: true
           batch: {}
@@ -129,7 +129,7 @@ spec:
       serviceAccountName: otel-collector
       containers:
         - name: otel-collector
-          image: ghcr.io/clickhouse/clickstack-demo-subscription-app:26.11.0-otel-collector
+          image: ghcr.io/clickhouse/clickstack-demo-subscription-app:26.12.0-otel-collector
           ports:
             - { name: health, containerPort: 13133 }
           env:
@@ -137,11 +137,11 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: spec.nodeName
-            - name: HYPERDX_API_KEY
+            - name: INGESTION_API_KEY
               valueFrom:
                 secretKeyRef:
                   name: clickstack-secrets
-                  key: HYPERDX_API_KEY
+                  key: INGESTION_API_KEY
           volumeMounts:
             - name: config
               mountPath: /etc/otelcol-contrib

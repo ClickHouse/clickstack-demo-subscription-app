@@ -11,7 +11,7 @@ exporters:
   otlp_grpc/hdx:
     endpoint: 'clickstack:4317'
     headers:
-      authorization: ${env:HYPERDX_API_KEY}
+      authorization: ${env:INGESTION_API_KEY}
     tls:
       insecure: true
     # Batching happens in the exporter's sending queue (the batch processor

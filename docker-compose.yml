@@ -1,12 +1,12 @@
 services:
   clickstack:
-    image: clickhouse/clickstack-otel-collector:2.38.0
+    image: clickhouse/clickstack-otel-collector:2.47.0
     container_name: clickstack
     ports:
       - 4317:4317
       - 4318:4318
     environment:
-      - OTLP_AUTH_TOKEN=${HYPERDX_API_KEY}
+      - OTLP_AUTH_TOKEN=${INGESTION_API_KEY}
       - CLICKHOUSE_ENDPOINT=${CLICKHOUSE_ENDPOINT}
       - CLICKHOUSE_USER=${CLICKHOUSE_USER}
       - CLICKHOUSE_PASSWORD=${CLICKHOUSE_PASSWORD}
@@ -34,7 +34,7 @@ services:
       start_period: 40s
 
   subscription-app:
-    image: ghcr.io/clickhouse/clickstack-demo-subscription-app:26.11.0-subscription-app
+    image: ghcr.io/clickhouse/clickstack-demo-subscription-app:26.12.0-subscription-app
     build: ./subscription-app
     container_name: subscription-app
     ports:
@@ -48,12 +48,12 @@ services:
       - POSTGRES_DATABASE=postgres
 
       # OpenTelemetry (backend) and ClickStack browser SDK (frontend)
-      - HYPERDX_API_KEY=${HYPERDX_API_KEY}
+      - INGESTION_API_KEY=${INGESTION_API_KEY}
       - OTEL_SERVICE_NAME=subscription-backend
       - OTEL_EXPORTER_OTLP_ENDPOINT=http://clickstack:4318
-      - OTEL_EXPORTER_OTLP_HEADERS=authorization=${HYPERDX_API_KEY}
-      - HYPERDX_SERVICE_NAME=subscription-frontend
-      - HYPERDX_ENDPOINT=http://clickstack:4318
+      - OTEL_EXPORTER_OTLP_HEADERS=authorization=${INGESTION_API_KEY}
+      - RUM_SERVICE_NAME=subscription-frontend
+      - RUM_ENDPOINT=http://clickstack:4318
 
       # Docs loader
       - DOCS_LOADER_HOST=docs-loader
@@ -89,7 +89,7 @@ services:
         condition: service_healthy
 
   docs-loader:
-    image: ghcr.io/clickhouse/clickstack-demo-subscription-app:26.11.0-docs-loader
+    image: ghcr.io/clickhouse/clickstack-demo-subscription-app:26.12.0-docs-loader
     build: ./docs-loader
     container_name: docs-loader
     restart: unless-stopped
@@ -104,7 +104,7 @@ services:
       - OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
       - OTEL_EXPORTER_OTLP_INSECURE=true
       - OTEL_SERVICE_NAME=docs-loader
-      - OTEL_EXPORTER_OTLP_HEADERS=authorization=${HYPERDX_API_KEY}
+      - OTEL_EXPORTER_OTLP_HEADERS=authorization=${INGESTION_API_KEY}
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8001"]
       interval: 1s
@@ -118,7 +118,7 @@ services:
         condition: service_healthy
 
   load-generator:
-    image: ghcr.io/clickhouse/clickstack-demo-subscription-app:26.11.0-load-generator
+    image: ghcr.io/clickhouse/clickstack-demo-subscription-app:26.12.0-load-generator
     build: ./load-generator
     container_name: load-generator
     restart: unless-stopped
@@ -151,13 +151,13 @@ services:
       start_period: 40s
 
   otel-collector:
-    image: ghcr.io/clickhouse/clickstack-demo-subscription-app:26.11.0-otel-collector
+    image: ghcr.io/clickhouse/clickstack-demo-subscription-app:26.12.0-otel-collector
     build: ./otel-collector
     container_name: otel-collector
     volumes:
       - ./otel-collector/otel-collector-config.yaml:/etc/otelcol-contrib/config.yaml
     environment:
-      - HYPERDX_API_KEY=${HYPERDX_API_KEY}
+      - INGESTION_API_KEY=${INGESTION_API_KEY}
     healthcheck:
       test: ["CMD", "./healthcheck"]
       interval: 30s

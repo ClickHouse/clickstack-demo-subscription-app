@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: docs-loader
-          image: ghcr.io/clickhouse/clickstack-demo-subscription-app:26.11.0-docs-loader
+          image: ghcr.io/clickhouse/clickstack-demo-subscription-app:26.12.0-docs-loader
           ports:
             - { name: http, containerPort: 8001 }
           env:
@@ -33,7 +33,7 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: clickstack-secrets
-                  key: HYPERDX_API_KEY
+                  key: INGESTION_API_KEY
             - name: OTEL_EXPORTER_OTLP_HEADERS
               value: authorization=$(HDX_KEY)
           readinessProbe:
