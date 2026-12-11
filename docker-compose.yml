@@ -93,10 +93,11 @@ services:
     build: ./docs-loader
     container_name: docs-loader
     restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          memory: 10M
+    # 64 MiB cap with swap pinned to it (memswap_limit = mem_limit = no swap) so the
+    # /load OOM lands at a fixed 64 MiB in ~10s on any host, not swap-dependent;
+    # headroom over the ~10 MiB idle footprint also keeps startup clean.
+    mem_limit: 64M
+    memswap_limit: 64M
     ports:
       - 8001:8001
     environment:

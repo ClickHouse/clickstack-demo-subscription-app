@@ -149,11 +149,19 @@ func Load(w http.ResponseWriter, r *http.Request) {
     // Allocate a new byte slice of chunkSize
     chunk := make([]byte, chunkSize)
 
+    // Write to every byte so the pages become resident (RSS), not just reserved.
+    // Go's make() hands back demand-zero pages that stay non-resident until touched,
+    // so without this the working set plateaus and never OOMs on a machine with swap.
+    for j := range chunk {
+      chunk[j] = byte(i)
+    }
+
     // Append it to the data slice, continuously increasing memory usage
     data = append(data, chunk)
 
-    // Introduce a small delay to observe memory growth more clearly
-    time.Sleep(10 * time.Millisecond)
+    // Pace the climb so the crash takes ~10s — long enough to watch the spinner
+    // and the memory climb before the OOM (paired with swap pinned to the cap).
+    time.Sleep(175 * time.Millisecond)
   }
 
   w.Header().Add("Content-Type", "application/json")
