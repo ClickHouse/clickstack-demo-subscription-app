@@ -41,8 +41,9 @@ The manifests pull the app images from `ghcr.io`, and those are published for
 them ahead of time also saves the wait on the day:
 
 ```bash
+VERSION=27.1.0
 for s in subscription-app docs-loader load-generator otel-collector; do
-  docker build -t ghcr.io/clickhouse/clickstack-demo-subscription-app:26.12.0-$s ./$s
+  docker build -t ghcr.io/clickhouse/clickstack-demo-subscription-app:${VERSION}-$s ./$s
 done
 ```
 
@@ -51,9 +52,10 @@ the node instead of pulling it. For a local cluster such as kind or minikube,
 copy them into the cluster:
 
 ```bash
+VERSION=27.1.0
 for s in subscription-app docs-loader load-generator otel-collector; do
-  kind load docker-image ghcr.io/clickhouse/clickstack-demo-subscription-app:26.12.0-$s
-  # minikube: minikube image load ghcr.io/clickhouse/clickstack-demo-subscription-app:26.12.0-$s
+  kind load docker-image ghcr.io/clickhouse/clickstack-demo-subscription-app:${VERSION}-$s
+  # minikube: minikube image load ghcr.io/clickhouse/clickstack-demo-subscription-app:${VERSION}-$s
 done
 ```
 

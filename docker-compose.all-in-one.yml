@@ -34,7 +34,7 @@ services:
       start_period: 40s
 
   subscription-app:
-    image: ghcr.io/clickhouse/clickstack-demo-subscription-app:26.12.0-subscription-app
+    image: ghcr.io/clickhouse/clickstack-demo-subscription-app:${IMAGE_TAG:-27.1.0}-subscription-app
     build: ./subscription-app
     container_name: subscription-app
     ports:
@@ -87,7 +87,7 @@ services:
         condition: service_healthy
 
   docs-loader:
-    image: ghcr.io/clickhouse/clickstack-demo-subscription-app:26.12.0-docs-loader
+    image: ghcr.io/clickhouse/clickstack-demo-subscription-app:${IMAGE_TAG:-27.1.0}-docs-loader
     build: ./docs-loader
     container_name: docs-loader
     restart: unless-stopped
@@ -115,7 +115,7 @@ services:
         condition: service_healthy
 
   load-generator:
-    image: ghcr.io/clickhouse/clickstack-demo-subscription-app:26.12.0-load-generator
+    image: ghcr.io/clickhouse/clickstack-demo-subscription-app:${IMAGE_TAG:-27.1.0}-load-generator
     build: ./load-generator
     container_name: load-generator
     restart: unless-stopped
@@ -148,7 +148,7 @@ services:
       start_period: 40s
 
   otel-collector:
-    image: ghcr.io/clickhouse/clickstack-demo-subscription-app:26.12.0-otel-collector
+    image: ghcr.io/clickhouse/clickstack-demo-subscription-app:${IMAGE_TAG:-27.1.0}-otel-collector
     build: ./otel-collector
     container_name: otel-collector
     volumes:

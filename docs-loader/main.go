@@ -159,9 +159,9 @@ func Load(w http.ResponseWriter, r *http.Request) {
     // Append it to the data slice, continuously increasing memory usage
     data = append(data, chunk)
 
-    // Pace the climb so the crash takes ~10s — long enough to watch the spinner
+    // Pace the climb so the crash takes ~20s — long enough to watch the spinner
     // and the memory climb before the OOM (paired with swap pinned to the cap).
-    time.Sleep(175 * time.Millisecond)
+    time.Sleep(345 * time.Millisecond)
   }
 
   w.Header().Add("Content-Type", "application/json")
